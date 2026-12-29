@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareInsight | Learning Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header><p class="eyebrow">AI + HEALTHCARE · EDUCATIONAL DEMO</p><h1>CareInsight</h1>
+      <p class="lead">A simple machine-learning demonstration for exploring symptom-pattern classification.</p></header>
+    <section class="panel">
+      <h2>Symptom pattern explorer</h2>
+      <p>Select the example symptoms to see the model's output.</p>
+      <form method="post">
+        <label class="choice"><input type="checkbox" name="fever"> Fever</label>
+        <label class="choice"><input type="checkbox" name="cough"> Cough</label>
+        <label class="choice"><input type="checkbox" name="fatigue"> Fatigue</label>
+        <label class="choice"><input type="checkbox" name="headache"> Headache</label>
+        <button type="submit">Explore pattern</button>
+      </form>
+      {% if result %}
+      <div class="result" role="status"><span class="eyebrow">MODEL OUTPUT</span><h3>{{ result.pattern }}</h3><p>{{ result.note }}</p></div>
+      {% endif %}
+    </section>
+    <section class="notice"><strong>Important safety note</strong><p>This prototype uses a tiny, synthetic teaching dataset. It is not validated, does not provide a diagnosis or treatment recommendation, and must not be used for real healthcare decisions. Consult a qualified healthcare professional for medical concerns.</p></section>
+    <footer>Student project prototype · Python · Flask · Pandas · Scikit-learn</footer>
+  </main>
+</body>
+</html>
